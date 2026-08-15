@@ -3,10 +3,43 @@
   "version": "0.1.0",
   "description": "One set of rules, every coding agent. Capability matrix + rules converter for AI coding agents.",
   "type": "module",
-  "bin": { "agent-rosetta": "bin/rosetta.mjs" },
-  "files": ["bin/", "lib/", "tools/", "features.yml", "README.md", "LICENSE"],
-  "scripts": { "build": "node scripts/build.mjs" },
-  "keywords": ["claude-code", "cursor", "copilot", "codex", "agents-md", "mcp", "ai-coding"],
+  "bin": {
+    "agent-rosetta": "bin/rosetta.mjs"
+  },
+  "files": [
+    "bin/",
+    "lib/",
+    "tools/",
+    "features.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "keywords": [
+    "claude-code",
+    "cursor",
+    "copilot",
+    "codex",
+    "agents-md",
+    "mcp",
+    "ai-coding"
+  ],
   "license": "MIT",
-  "engines": { "node": ">=18" }
+  "engines": {
+    "node": ">=18"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mohitagw15856/agent-rosetta.git"
+  },
+  "homepage": "https://github.com/mohitagw15856/agent-rosetta#readme",
+  "bugs": {
+    "url": "https://github.com/mohitagw15856/agent-rosetta/issues"
+  },
+  "author": "Mohit Aggarwal (https://github.com/mohitagw15856)",
+  "publishConfig": {
+    "access": "public"
+  }
 }
