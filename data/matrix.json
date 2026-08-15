@@ -1,0 +1,497 @@
+{
+  "features": [
+    {
+      "key": "project_rules",
+      "label": "Project rules file",
+      "question": "What file holds repo-wide instructions, and where does it live?"
+    },
+    {
+      "key": "nested_rules",
+      "label": "Nested / scoped rules",
+      "question": "Can a subdirectory carry its own rules that apply only within it?"
+    },
+    {
+      "key": "user_rules",
+      "label": "User-level rules",
+      "question": "Is there a personal, machine-wide instruction file outside the repo?"
+    },
+    {
+      "key": "agents_md",
+      "label": "AGENTS.md",
+      "question": "Does it read the emerging cross-tool AGENTS.md convention?"
+    },
+    {
+      "key": "mcp",
+      "label": "MCP servers",
+      "question": "Can it connect to Model Context Protocol servers, and from which config file?"
+    },
+    {
+      "key": "skills",
+      "label": "Skills",
+      "question": "Progressive-disclosure instruction bundles loaded on demand."
+    },
+    {
+      "key": "subagents",
+      "label": "Subagents",
+      "question": "Can it delegate to separately-configured agents with their own context?"
+    },
+    {
+      "key": "hooks",
+      "label": "Hooks",
+      "question": "Can you run your own code on tool-call or lifecycle events?"
+    },
+    {
+      "key": "slash_commands",
+      "label": "Custom commands",
+      "question": "User-defined shortcuts that expand into a prompt."
+    },
+    {
+      "key": "headless",
+      "label": "Headless / CI mode",
+      "question": "Can it run non-interactively in a pipeline?"
+    }
+  ],
+  "tools": [
+    {
+      "name": "Aider",
+      "vendor": "Open source",
+      "docs": "https://aider.chat/docs/",
+      "features": {
+        "project_rules": {
+          "support": "partial",
+          "detail": "`CONVENTIONS.md` loaded via `--read`, or `read:` in `.aider.conf.yml`"
+        },
+        "nested_rules": {
+          "support": "none",
+          "detail": "Files are added to context explicitly; no automatic directory scoping"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/.aider.conf.yml`"
+        },
+        "agents_md": {
+          "support": "none",
+          "detail": "No automatic convention file; point `--read` at whatever you use"
+        },
+        "mcp": {
+          "support": "none",
+          "detail": "No MCP support"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "No skills equivalent"
+        },
+        "subagents": {
+          "support": "none",
+          "detail": "Single-agent model"
+        },
+        "hooks": {
+          "support": "partial",
+          "detail": "Lint and test commands run automatically after edits"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "Extensive built-in slash commands; not user-defined files"
+        },
+        "headless": {
+          "support": "full",
+          "detail": "`aider --message \"prompt\" --yes` scripts cleanly"
+        }
+      },
+      "verified": null,
+      "slug": "aider"
+    },
+    {
+      "name": "Claude Code",
+      "vendor": "Anthropic",
+      "docs": "https://code.claude.com/docs/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`CLAUDE.md` at the repo root"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`CLAUDE.md` in any subdirectory, loaded when working in that tree"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/.claude/CLAUDE.md`"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "Reads `AGENTS.md` when present; `CLAUDE.md` is the native name"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`.mcp.json` in the repo, or `claude mcp add`"
+        },
+        "skills": {
+          "support": "full",
+          "detail": "`.claude/skills/<name>/SKILL.md`, with frontmatter description for triggering"
+        },
+        "subagents": {
+          "support": "full",
+          "detail": "`.claude/agents/*.md`, each with its own model, tools and prompt"
+        },
+        "hooks": {
+          "support": "full",
+          "detail": "`.claude/settings.json` — pre/post tool-use and lifecycle events"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "`.claude/commands/*.md`"
+        },
+        "headless": {
+          "support": "full",
+          "detail": "`claude -p \"prompt\"` for non-interactive runs"
+        }
+      },
+      "verified": null,
+      "slug": "claude-code"
+    },
+    {
+      "name": "Cline",
+      "vendor": "Cline",
+      "docs": "https://docs.cline.bot/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`.clinerules/` directory, or a single `.clinerules` file"
+        },
+        "nested_rules": {
+          "support": "partial",
+          "detail": "Rules are toggled per-file rather than scoped by directory"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/Documents/Cline/Rules/`"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "`AGENTS.md` support has been added alongside `.clinerules/`"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`cline_mcp_settings.json`, plus an in-app MCP marketplace"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "No skills equivalent"
+        },
+        "subagents": {
+          "support": "none",
+          "detail": "Plan and Act modes rather than separate agents"
+        },
+        "hooks": {
+          "support": "partial",
+          "detail": "Auto-approve policies rather than general hooks"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "Workflow files invoked as slash commands"
+        },
+        "headless": {
+          "support": "partial",
+          "detail": "A CLI exists; the extension is the primary surface"
+        }
+      },
+      "verified": null,
+      "slug": "cline"
+    },
+    {
+      "name": "Codex CLI",
+      "vendor": "OpenAI",
+      "docs": "https://developers.openai.com/codex/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`AGENTS.md` at the repo root — Codex is the origin of the convention"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`AGENTS.md` in subdirectories, merged nearest-first"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/.codex/AGENTS.md`"
+        },
+        "agents_md": {
+          "support": "full",
+          "detail": "Native format"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`~/.codex/config.toml`"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "No skills equivalent"
+        },
+        "subagents": {
+          "support": "none",
+          "detail": "Single-agent model"
+        },
+        "hooks": {
+          "support": "none",
+          "detail": "Sandbox and approval policies rather than user-defined hooks"
+        },
+        "slash_commands": {
+          "support": "partial",
+          "detail": "Built-in slash commands; custom prompts via `~/.codex/prompts/`"
+        },
+        "headless": {
+          "support": "full",
+          "detail": "`codex exec \"prompt\"` for non-interactive runs"
+        }
+      },
+      "verified": null,
+      "slug": "codex-cli"
+    },
+    {
+      "name": "GitHub Copilot",
+      "vendor": "GitHub",
+      "docs": "https://docs.github.com/en/copilot",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`.github/copilot-instructions.md`"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`.github/instructions/*.instructions.md` with an `applyTo` glob in frontmatter"
+        },
+        "user_rules": {
+          "support": "partial",
+          "detail": "Personal instructions configured in GitHub settings, not a repo file"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "`AGENTS.md` is honoured by the coding agent; the `.github/` files are the documented path"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`.vscode/mcp.json` in VS Code; separate configuration for the coding agent"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "No skills equivalent"
+        },
+        "subagents": {
+          "support": "none",
+          "detail": "Single-agent model"
+        },
+        "hooks": {
+          "support": "none",
+          "detail": "No user-defined hook surface"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "`.github/prompts/*.prompt.md`"
+        },
+        "headless": {
+          "support": "partial",
+          "detail": "The coding agent runs on GitHub against issues and PRs rather than as a local CLI"
+        }
+      },
+      "verified": null,
+      "slug": "copilot"
+    },
+    {
+      "name": "Cursor",
+      "vendor": "Anysphere",
+      "docs": "https://cursor.com/docs",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`.cursor/rules/*.mdc` — frontmatter carries description, globs, alwaysApply"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`.cursor/rules/` in a subdirectory scopes to that tree; `globs` scopes by path pattern"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "User Rules in Settings, not a file on disk"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "`AGENTS.md` is read; `.cursor/rules/` is the native mechanism"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`.cursor/mcp.json` per project, or global in settings"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "No progressive-disclosure equivalent; rules are always-on or glob-scoped"
+        },
+        "subagents": {
+          "support": "partial",
+          "detail": "Background agents run tasks independently, but are not per-repo configured personas"
+        },
+        "hooks": {
+          "support": "partial",
+          "detail": "Limited event hooks; not a general pre/post tool-call interception surface"
+        },
+        "slash_commands": {
+          "support": "partial",
+          "detail": "`.cursor/commands/` exists; less central than in CLI-first tools"
+        },
+        "headless": {
+          "support": "partial",
+          "detail": "Background and CLI agents exist; not a first-class scriptable pipeline mode"
+        }
+      },
+      "verified": null,
+      "slug": "cursor"
+    },
+    {
+      "name": "Gemini CLI",
+      "vendor": "Google",
+      "docs": "https://google-gemini.github.io/gemini-cli/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`GEMINI.md` at the repo root"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`GEMINI.md` in subdirectories, hierarchically merged"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/.gemini/GEMINI.md`"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "Configurable context filename; `GEMINI.md` is the default"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`.gemini/settings.json` or `~/.gemini/settings.json`"
+        },
+        "skills": {
+          "support": "partial",
+          "detail": "Extensions bundle tools and context, closer to plugins than to on-demand skills"
+        },
+        "subagents": {
+          "support": "partial",
+          "detail": "Subagent support exists; less configurable than a per-repo agent definition"
+        },
+        "hooks": {
+          "support": "partial",
+          "detail": "Extension and tool-confirmation surfaces rather than general hooks"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "`.gemini/commands/*.toml`"
+        },
+        "headless": {
+          "support": "full",
+          "detail": "`gemini -p \"prompt\"`"
+        }
+      },
+      "verified": null,
+      "slug": "gemini-cli"
+    },
+    {
+      "name": "OpenCode",
+      "vendor": "SST",
+      "docs": "https://opencode.ai/docs/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`AGENTS.md` at the repo root"
+        },
+        "nested_rules": {
+          "support": "full",
+          "detail": "`AGENTS.md` in subdirectories"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "`~/.config/opencode/AGENTS.md`"
+        },
+        "agents_md": {
+          "support": "full",
+          "detail": "Native format"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`opencode.json`"
+        },
+        "skills": {
+          "support": "partial",
+          "detail": "Plugin system covers some of the same ground"
+        },
+        "subagents": {
+          "support": "full",
+          "detail": "Agent definitions with their own model and tool set"
+        },
+        "hooks": {
+          "support": "full",
+          "detail": "Plugin hooks on tool and session events"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "Custom commands in the config directory"
+        },
+        "headless": {
+          "support": "full",
+          "detail": "`opencode run \"prompt\"`"
+        }
+      },
+      "verified": null,
+      "slug": "opencode"
+    },
+    {
+      "name": "Windsurf",
+      "vendor": "Cognition",
+      "docs": "https://docs.windsurf.com/",
+      "features": {
+        "project_rules": {
+          "support": "full",
+          "detail": "`.windsurf/rules/*.md` (legacy `.windsurfrules` still read)"
+        },
+        "nested_rules": {
+          "support": "partial",
+          "detail": "Activation modes (always-on, glob, manual, model-decided) rather than directory nesting"
+        },
+        "user_rules": {
+          "support": "full",
+          "detail": "Global rules configured in the app"
+        },
+        "agents_md": {
+          "support": "partial",
+          "detail": "`AGENTS.md` support has been added; the native path is `.windsurf/rules/`"
+        },
+        "mcp": {
+          "support": "full",
+          "detail": "`~/.codeium/windsurf/mcp_config.json`"
+        },
+        "skills": {
+          "support": "none",
+          "detail": "Workflows are closer to saved procedures than to on-demand skills"
+        },
+        "subagents": {
+          "support": "none",
+          "detail": "Single-agent model"
+        },
+        "hooks": {
+          "support": "none",
+          "detail": "No user-defined hook surface"
+        },
+        "slash_commands": {
+          "support": "full",
+          "detail": "`.windsurf/workflows/*.md`, invoked as slash commands"
+        },
+        "headless": {
+          "support": "none",
+          "detail": "IDE-bound"
+        }
+      },
+      "verified": null,
+      "slug": "windsurf"
+    }
+  ]
+}

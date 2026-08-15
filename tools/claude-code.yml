@@ -1,0 +1,35 @@
+name: Claude Code
+vendor: Anthropic
+docs: https://code.claude.com/docs/
+features:
+  project_rules:
+    support: full
+    detail: "`CLAUDE.md` at the repo root"
+  nested_rules:
+    support: full
+    detail: "`CLAUDE.md` in any subdirectory, loaded when working in that tree"
+  user_rules:
+    support: full
+    detail: "`~/.claude/CLAUDE.md`"
+  agents_md:
+    support: partial
+    detail: "Reads `AGENTS.md` when present; `CLAUDE.md` is the native name"
+  mcp:
+    support: full
+    detail: "`.mcp.json` in the repo, or `claude mcp add`"
+  skills:
+    support: full
+    detail: "`.claude/skills/<name>/SKILL.md`, with frontmatter description for triggering"
+  subagents:
+    support: full
+    detail: "`.claude/agents/*.md`, each with its own model, tools and prompt"
+  hooks:
+    support: full
+    detail: "`.claude/settings.json` — pre/post tool-use and lifecycle events"
+  slash_commands:
+    support: full
+    detail: "`.claude/commands/*.md`"
+  headless:
+    support: full
+    detail: "`claude -p \"prompt\"` for non-interactive runs"
+verified: null

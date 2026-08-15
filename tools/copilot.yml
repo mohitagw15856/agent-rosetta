@@ -1,0 +1,35 @@
+name: GitHub Copilot
+vendor: GitHub
+docs: https://docs.github.com/en/copilot
+features:
+  project_rules:
+    support: full
+    detail: "`.github/copilot-instructions.md`"
+  nested_rules:
+    support: full
+    detail: "`.github/instructions/*.instructions.md` with an `applyTo` glob in frontmatter"
+  user_rules:
+    support: partial
+    detail: "Personal instructions configured in GitHub settings, not a repo file"
+  agents_md:
+    support: partial
+    detail: "`AGENTS.md` is honoured by the coding agent; the `.github/` files are the documented path"
+  mcp:
+    support: full
+    detail: "`.vscode/mcp.json` in VS Code; separate configuration for the coding agent"
+  skills:
+    support: none
+    detail: "No skills equivalent"
+  subagents:
+    support: none
+    detail: "Single-agent model"
+  hooks:
+    support: none
+    detail: "No user-defined hook surface"
+  slash_commands:
+    support: full
+    detail: "`.github/prompts/*.prompt.md`"
+  headless:
+    support: partial
+    detail: "The coding agent runs on GitHub against issues and PRs rather than as a local CLI"
+verified: null

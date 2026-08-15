@@ -1,0 +1,35 @@
+name: Codex CLI
+vendor: OpenAI
+docs: https://developers.openai.com/codex/
+features:
+  project_rules:
+    support: full
+    detail: "`AGENTS.md` at the repo root — Codex is the origin of the convention"
+  nested_rules:
+    support: full
+    detail: "`AGENTS.md` in subdirectories, merged nearest-first"
+  user_rules:
+    support: full
+    detail: "`~/.codex/AGENTS.md`"
+  agents_md:
+    support: full
+    detail: "Native format"
+  mcp:
+    support: full
+    detail: "`~/.codex/config.toml`"
+  skills:
+    support: none
+    detail: "No skills equivalent"
+  subagents:
+    support: none
+    detail: "Single-agent model"
+  hooks:
+    support: none
+    detail: "Sandbox and approval policies rather than user-defined hooks"
+  slash_commands:
+    support: partial
+    detail: "Built-in slash commands; custom prompts via `~/.codex/prompts/`"
+  headless:
+    support: full
+    detail: "`codex exec \"prompt\"` for non-interactive runs"
+verified: null

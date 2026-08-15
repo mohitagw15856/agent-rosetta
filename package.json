@@ -1,0 +1,12 @@
+{
+  "name": "agent-rosetta",
+  "version": "0.1.0",
+  "description": "One set of rules, every coding agent. Capability matrix + rules converter for AI coding agents.",
+  "type": "module",
+  "bin": { "agent-rosetta": "bin/rosetta.mjs" },
+  "files": ["bin/", "lib/", "tools/", "features.yml", "README.md", "LICENSE"],
+  "scripts": { "build": "node scripts/build.mjs" },
+  "keywords": ["claude-code", "cursor", "copilot", "codex", "agents-md", "mcp", "ai-coding"],
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,35 @@
+name: OpenCode
+vendor: SST
+docs: https://opencode.ai/docs/
+features:
+  project_rules:
+    support: full
+    detail: "`AGENTS.md` at the repo root"
+  nested_rules:
+    support: full
+    detail: "`AGENTS.md` in subdirectories"
+  user_rules:
+    support: full
+    detail: "`~/.config/opencode/AGENTS.md`"
+  agents_md:
+    support: full
+    detail: "Native format"
+  mcp:
+    support: full
+    detail: "`opencode.json`"
+  skills:
+    support: partial
+    detail: "Plugin system covers some of the same ground"
+  subagents:
+    support: full
+    detail: "Agent definitions with their own model and tool set"
+  hooks:
+    support: full
+    detail: "Plugin hooks on tool and session events"
+  slash_commands:
+    support: full
+    detail: "Custom commands in the config directory"
+  headless:
+    support: full
+    detail: "`opencode run \"prompt\"`"
+verified: null

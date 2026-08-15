@@ -1,0 +1,25 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate matrix (every tool must answer every axis)
+        run: node scripts/build.mjs
+      - name: README must be current
+        run: git diff --quiet || { echo "::error::run 'node scripts/build.mjs' and commit"; git diff --stat; exit 1; }
+      - name: CLI smoke test
+        run: |
+          node bin/rosetta.mjs list
+          node bin/rosetta.mjs diff claude-code cursor > /dev/null
+          printf '# Rules\n\n- Be terse.\n' > /tmp/CLAUDE.md
+          node bin/rosetta.mjs convert /tmp/CLAUDE.md --to cursor,copilot,codex-cli --dry-run > /dev/null

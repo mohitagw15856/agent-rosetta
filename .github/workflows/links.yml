@@ -1,0 +1,24 @@
+name: links
+
+# Vendor docs move constantly. A matrix pointing at 404s is a matrix nobody trusts.
+on:
+  schedule:
+    - cron: '19 9 1 * *'
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Every docs URL must resolve
+        run: |
+          fail=0
+          for u in $(grep -h '^docs:' tools/*.yml | cut -d' ' -f2); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 25 -A "Mozilla/5.0" "$u")
+            case "$code" in
+              2*|3*|401|403|429) echo "ok   $code $u" ;;
+              *) echo "::error::dead $code $u"; fail=1 ;;
+            esac
+          done
+          exit $fail

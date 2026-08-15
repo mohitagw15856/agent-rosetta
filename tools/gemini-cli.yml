@@ -1,0 +1,35 @@
+name: Gemini CLI
+vendor: Google
+docs: https://google-gemini.github.io/gemini-cli/
+features:
+  project_rules:
+    support: full
+    detail: "`GEMINI.md` at the repo root"
+  nested_rules:
+    support: full
+    detail: "`GEMINI.md` in subdirectories, hierarchically merged"
+  user_rules:
+    support: full
+    detail: "`~/.gemini/GEMINI.md`"
+  agents_md:
+    support: partial
+    detail: "Configurable context filename; `GEMINI.md` is the default"
+  mcp:
+    support: full
+    detail: "`.gemini/settings.json` or `~/.gemini/settings.json`"
+  skills:
+    support: partial
+    detail: "Extensions bundle tools and context, closer to plugins than to on-demand skills"
+  subagents:
+    support: partial
+    detail: "Subagent support exists; less configurable than a per-repo agent definition"
+  hooks:
+    support: partial
+    detail: "Extension and tool-confirmation surfaces rather than general hooks"
+  slash_commands:
+    support: full
+    detail: "`.gemini/commands/*.toml`"
+  headless:
+    support: full
+    detail: "`gemini -p \"prompt\"`"
+verified: null

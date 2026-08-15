@@ -1,0 +1,35 @@
+name: Windsurf
+vendor: Cognition
+docs: https://docs.windsurf.com/
+features:
+  project_rules:
+    support: full
+    detail: "`.windsurf/rules/*.md` (legacy `.windsurfrules` still read)"
+  nested_rules:
+    support: partial
+    detail: "Activation modes (always-on, glob, manual, model-decided) rather than directory nesting"
+  user_rules:
+    support: full
+    detail: "Global rules configured in the app"
+  agents_md:
+    support: partial
+    detail: "`AGENTS.md` support has been added; the native path is `.windsurf/rules/`"
+  mcp:
+    support: full
+    detail: "`~/.codeium/windsurf/mcp_config.json`"
+  skills:
+    support: none
+    detail: "Workflows are closer to saved procedures than to on-demand skills"
+  subagents:
+    support: none
+    detail: "Single-agent model"
+  hooks:
+    support: none
+    detail: "No user-defined hook surface"
+  slash_commands:
+    support: full
+    detail: "`.windsurf/workflows/*.md`, invoked as slash commands"
+  headless:
+    support: none
+    detail: "IDE-bound"
+verified: null

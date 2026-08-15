@@ -1,0 +1,35 @@
+name: Cline
+vendor: Cline
+docs: https://docs.cline.bot/
+features:
+  project_rules:
+    support: full
+    detail: "`.clinerules/` directory, or a single `.clinerules` file"
+  nested_rules:
+    support: partial
+    detail: "Rules are toggled per-file rather than scoped by directory"
+  user_rules:
+    support: full
+    detail: "`~/Documents/Cline/Rules/`"
+  agents_md:
+    support: partial
+    detail: "`AGENTS.md` support has been added alongside `.clinerules/`"
+  mcp:
+    support: full
+    detail: "`cline_mcp_settings.json`, plus an in-app MCP marketplace"
+  skills:
+    support: none
+    detail: "No skills equivalent"
+  subagents:
+    support: none
+    detail: "Plan and Act modes rather than separate agents"
+  hooks:
+    support: partial
+    detail: "Auto-approve policies rather than general hooks"
+  slash_commands:
+    support: full
+    detail: "Workflow files invoked as slash commands"
+  headless:
+    support: partial
+    detail: "A CLI exists; the extension is the primary surface"
+verified: null

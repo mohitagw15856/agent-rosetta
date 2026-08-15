@@ -1,0 +1,36 @@
+# The capability axes. Each is a question a team actually has to answer when
+# they add a second coding agent to a repo that already has one.
+#
+# support: full | partial | none — nothing else validates.
+
+features:
+  - key: project_rules
+    label: Project rules file
+    question: What file holds repo-wide instructions, and where does it live?
+  - key: nested_rules
+    label: Nested / scoped rules
+    question: Can a subdirectory carry its own rules that apply only within it?
+  - key: user_rules
+    label: User-level rules
+    question: Is there a personal, machine-wide instruction file outside the repo?
+  - key: agents_md
+    label: AGENTS.md
+    question: Does it read the emerging cross-tool AGENTS.md convention?
+  - key: mcp
+    label: MCP servers
+    question: Can it connect to Model Context Protocol servers, and from which config file?
+  - key: skills
+    label: Skills
+    question: Progressive-disclosure instruction bundles loaded on demand.
+  - key: subagents
+    label: Subagents
+    question: Can it delegate to separately-configured agents with their own context?
+  - key: hooks
+    label: Hooks
+    question: Can you run your own code on tool-call or lifecycle events?
+  - key: slash_commands
+    label: Custom commands
+    question: User-defined shortcuts that expand into a prompt.
+  - key: headless
+    label: Headless / CI mode
+    question: Can it run non-interactively in a pipeline?

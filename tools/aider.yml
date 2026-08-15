@@ -1,0 +1,35 @@
+name: Aider
+vendor: Open source
+docs: https://aider.chat/docs/
+features:
+  project_rules:
+    support: partial
+    detail: "`CONVENTIONS.md` loaded via `--read`, or `read:` in `.aider.conf.yml`"
+  nested_rules:
+    support: none
+    detail: "Files are added to context explicitly; no automatic directory scoping"
+  user_rules:
+    support: full
+    detail: "`~/.aider.conf.yml`"
+  agents_md:
+    support: none
+    detail: "No automatic convention file; point `--read` at whatever you use"
+  mcp:
+    support: none
+    detail: "No MCP support"
+  skills:
+    support: none
+    detail: "No skills equivalent"
+  subagents:
+    support: none
+    detail: "Single-agent model"
+  hooks:
+    support: partial
+    detail: "Lint and test commands run automatically after edits"
+  slash_commands:
+    support: full
+    detail: "Extensive built-in slash commands; not user-defined files"
+  headless:
+    support: full
+    detail: "`aider --message \"prompt\" --yes` scripts cleanly"
+verified: null

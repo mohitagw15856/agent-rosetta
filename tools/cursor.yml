@@ -1,0 +1,35 @@
+name: Cursor
+vendor: Anysphere
+docs: https://cursor.com/docs
+features:
+  project_rules:
+    support: full
+    detail: "`.cursor/rules/*.mdc` — frontmatter carries description, globs, alwaysApply"
+  nested_rules:
+    support: full
+    detail: "`.cursor/rules/` in a subdirectory scopes to that tree; `globs` scopes by path pattern"
+  user_rules:
+    support: full
+    detail: "User Rules in Settings, not a file on disk"
+  agents_md:
+    support: partial
+    detail: "`AGENTS.md` is read; `.cursor/rules/` is the native mechanism"
+  mcp:
+    support: full
+    detail: "`.cursor/mcp.json` per project, or global in settings"
+  skills:
+    support: none
+    detail: "No progressive-disclosure equivalent; rules are always-on or glob-scoped"
+  subagents:
+    support: partial
+    detail: "Background agents run tasks independently, but are not per-repo configured personas"
+  hooks:
+    support: partial
+    detail: "Limited event hooks; not a general pre/post tool-call interception surface"
+  slash_commands:
+    support: partial
+    detail: "`.cursor/commands/` exists; less central than in CLI-first tools"
+  headless:
+    support: partial
+    detail: "Background and CLI agents exist; not a first-class scriptable pipeline mode"
+verified: null
