@@ -53,7 +53,20 @@ const esc = (s) => String(s ?? '').replace(/\|/g, '\\|').replace(/\n/g, ' ').tri
 const anchor = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 const out = [];
-out.push('# agent-rosetta');
+out.push('<div align="center">');
+out.push('');
+out.push('<img src="assets/banner.svg" alt="agent-rosetta — one set of rules, every coding agent" width="820">');
+out.push('');
+out.push(
+  `![tools](https://img.shields.io/badge/tools-${tools.length}-blue) ` +
+    `![axes](https://img.shields.io/badge/capabilities-${features.length}-blue) ` +
+    '![deps](https://img.shields.io/badge/dependencies-0-brightgreen)'
+);
+out.push('');
+out.push('<img src="assets/demo.gif" alt="agent-rosetta in action" width="820">');
+out.push('');
+out.push('</div>');
+out.push('');
 out.push('');
 out.push('**You run three coding agents. You maintain three copies of the same rules by hand.**');
 out.push('');
@@ -63,11 +76,6 @@ out.push(
     'because the answer to "we added Cursor" should not be copy-paste.'
 );
 out.push('');
-out.push(
-  `![tools](https://img.shields.io/badge/tools-${tools.length}-blue) ` +
-    `![axes](https://img.shields.io/badge/capabilities-${features.length}-blue) ` +
-    '![deps](https://img.shields.io/badge/dependencies-0-brightgreen)'
-);
 out.push('');
 out.push('```bash');
 out.push('npx agent-rosetta convert CLAUDE.md --to cursor,copilot,codex-cli');

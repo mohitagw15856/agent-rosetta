@@ -1,10 +1,18 @@
-# agent-rosetta
+<div align="center">
+
+<img src="assets/banner.svg" alt="agent-rosetta — one set of rules, every coding agent" width="820">
+
+![tools](https://img.shields.io/badge/tools-9-blue) ![axes](https://img.shields.io/badge/capabilities-10-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
+
+<img src="assets/demo.gif" alt="agent-rosetta in action" width="820">
+
+</div>
+
 
 **You run three coding agents. You maintain three copies of the same rules by hand.**
 
 A capability matrix for AI coding agents — what each one calls its rules file, where MCP config lives, which support skills, subagents, hooks and headless runs. Plus a converter, because the answer to "we added Cursor" should not be copy-paste.
 
-![tools](https://img.shields.io/badge/tools-9-blue) ![axes](https://img.shields.io/badge/capabilities-10-blue) ![deps](https://img.shields.io/badge/dependencies-0-brightgreen)
 
 ```bash
 npx agent-rosetta convert CLAUDE.md --to cursor,copilot,codex-cli
