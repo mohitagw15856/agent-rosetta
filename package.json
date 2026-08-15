@@ -1,5 +1,5 @@
 {
-  "name": "agent-rosetta",
+  "name": "@mohitagw15856/agent-rosetta",
   "version": "0.1.0",
   "description": "One set of rules, every coding agent. Capability matrix + rules converter for AI coding agents.",
   "type": "module",

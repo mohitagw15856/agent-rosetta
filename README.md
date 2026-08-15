@@ -15,9 +15,11 @@ A capability matrix for AI coding agents — what each one calls its rules file,
 
 
 ```bash
-npx agent-rosetta convert CLAUDE.md --to cursor,copilot,codex-cli
-npx agent-rosetta diff claude-code cursor
+npx github:mohitagw15856/agent-rosetta convert CLAUDE.md --to cursor,copilot,codex-cli
+npx github:mohitagw15856/agent-rosetta diff claude-code cursor
 ```
+
+Runs straight from this repo — nothing published to npm yet, nothing to install.
 
 ---
 
@@ -232,13 +234,13 @@ Cognition · [docs](https://docs.windsurf.com/) · ⚠️ unverified
 
 ```bash
 # one rules file to several targets
-npx agent-rosetta convert CLAUDE.md --to cursor,copilot
+npx github:mohitagw15856/agent-rosetta convert CLAUDE.md --to cursor,copilot
 
 # see what a conversion would write, without writing it
-npx agent-rosetta convert CLAUDE.md --to cursor --dry-run
+npx github:mohitagw15856/agent-rosetta convert CLAUDE.md --to cursor --dry-run
 
 # what does tool A have that tool B does not?
-npx agent-rosetta diff claude-code cursor
+npx github:mohitagw15856/agent-rosetta diff claude-code cursor
 ```
 
 The converter handles the parts that are mechanical and easy to get wrong: the target path, and the frontmatter each format requires (Cursor `.mdc` wants `description`/`globs`/`alwaysApply`; Copilot `.instructions.md` wants `applyTo`). It does **not** rewrite your prose, and it says so in a header comment on every file it produces — a converted rules file is a starting point, not a finished one.
